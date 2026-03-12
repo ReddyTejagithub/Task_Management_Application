@@ -8,8 +8,15 @@ dotenv.config();
 connectDB();
 
 const app = express();
+app.use(cors({
+  origin: [
+    'https://celadon-nougat-6f9c54.netlify.app',
+    'http://localhost:4200'
+  ],
+  methods: ['GET', 'POST', 'PUT', 'DELETE'],
+  allowedHeaders: ['Content-Type']
+}));
 
-app.use(cors());
 app.use(express.json());
 
 app.use('/api/tasks', taskRoutes);
