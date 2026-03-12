@@ -1,0 +1,101 @@
+<nz-card [nzTitle]="cardTitle" style="max-width: 700px; margin: 24px auto;">
+
+  <!-- Custom Card Title with Back Button -->
+  <ng-template #cardTitle>
+    <div style="display: flex; align-items: center; gap: 12px;">
+      <button nz-button nzType="primary" (click)="cancel()"
+  style="font-size: 20px; width: 40px; height: 40px;
+         padding: 0; border-radius: 50%;
+         display: flex; align-items: center;
+         justify-content: center; line-height: 1;">
+  ⬅️
+</button>
+      <span>{{ isViewMode ? 'View Task' : isEditMode ? 'Edit Task' : 'New Task' }}</span>
+    </div>
+  </ng-template>
+
+  <form nz-form [formGroup]="taskForm" nzLayout="vertical">
+
+    <nz-form-item>
+      <nz-form-label nzRequired>Title</nz-form-label>
+      <nz-form-control nzErrorTip="Title is required">
+        <input nz-input formControlName="title"
+          placeholder="Enter task title" />
+      </nz-form-control>
+    </nz-form-item>
+
+    <nz-form-item>
+      <nz-form-label nzRequired>Description</nz-form-label>
+      <nz-form-control nzErrorTip="Description is required">
+        <textarea nz-input formControlName="description"
+          placeholder="Enter task description"
+          [nzAutosize]="{ minRows: 3, maxRows: 5 }">
+        </textarea>
+      </nz-form-control>
+    </nz-form-item>
+
+    <div nz-row [nzGutter]="16">
+      <div nz-col [nzSpan]="12">
+        <nz-form-item>
+          <nz-form-label nzRequired>Start Date</nz-form-label>
+          <nz-form-control nzErrorTip="Start date is required">
+            <nz-date-picker
+  formControlName="startDate"
+  style="width: 100%"
+  nzPlaceHolder="Select start date"
+  [nzDisabledDate]="disabledStartDate">
+</nz-date-picker>
+          </nz-form-control>
+        </nz-form-item>
+      </div>
+      <div nz-col [nzSpan]="12">
+        <nz-form-item>
+          <nz-form-label nzRequired>End Date</nz-form-label>
+          <nz-form-control nzErrorTip="End date is required">
+            <nz-date-picker
+  formControlName="endDate"
+  style="width: 100%"
+  nzPlaceHolder="Select end date"
+  [nzDisabledDate]="disabledEndDate">
+</nz-date-picker>
+          </nz-form-control>
+        </nz-form-item>
+      </div>
+    </div>
+
+    <nz-form-item>
+      <nz-form-label nzRequired>Status</nz-form-label>
+      <nz-form-control nzErrorTip="Status is required">
+        <nz-select formControlName="status"
+          style="width: 100%"
+          nzPlaceHolder="Select status">
+          <nz-option
+            *ngFor="let s of statusOptions"
+            [nzValue]="s"
+            [nzLabel]="s">
+          </nz-option>
+        </nz-select>
+      </nz-form-control>
+    </nz-form-item>
+
+    <nz-form-item>
+      <nz-form-control>
+        <button nz-button
+          nzType="default"
+          (click)="cancel()"
+          [disabled]="isViewMode"
+          style="margin-right: 8px">
+          Cancel
+        </button>
+        <button nz-button
+          nzType="primary"
+          (click)="submit()"
+          [disabled]="isViewMode"
+          [nzLoading]="isSubmitting">
+          {{ isEditMode ? 'Update' : 'Submit' }}
+        </button>
+      </nz-form-control>
+    </nz-form-item>
+
+  </form>
+</nz-card>

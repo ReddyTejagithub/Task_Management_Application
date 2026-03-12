@@ -1,0 +1,133 @@
+<!-- Stats Cards -->
+<div class="stats-row">
+  <div class="stat-card">
+    <div class="stat-icon" style="background:#e6f7ff">📋</div>
+    <div class="stat-info">
+      <h3 style="color:#1890ff">{{ totalTasks }}</h3>
+      <p>Total Tasks</p>
+    </div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-icon" style="background:#fff7e6">⏳</div>
+    <div class="stat-info">
+      <h3 style="color:#fa8c16">{{ pendingTasks }}</h3>
+      <p>Pending</p>
+    </div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-icon" style="background:#f0f0f0">⚙️</div>
+    <div class="stat-info">
+      <h3 style="color:#1890ff">{{ inProgressTasks }}</h3>
+      <p>In Progress</p>
+    </div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-icon" style="background:#f6ffed">✅</div>
+    <div class="stat-info">
+      <h3 style="color:#52c41a">{{ completedTasks }}</h3>
+      <p>Completed</p>
+    </div>
+  </div>
+</div>
+
+<!-- Task Table Card -->
+<nz-card nzTitle="📋 All Tasks">
+
+  <!-- Search & Filter Bar -->
+  <div class="search-bar">
+    <input
+      nz-input
+      placeholder="🔍 Search by title or description..."
+      [value]="searchText"
+      (input)="onSearchChange($event)"
+      style="max-width: 300px;" />
+
+    <select
+      style="width:180px; height:32px; border:1px solid #d9d9d9;
+             border-radius:6px; padding:0 8px; font-size:14px;
+             background:white; cursor:pointer;"
+      (change)="onStatusChange($event)">
+      <option value="">All Status</option>
+      <option value="Pending">Pending</option>
+      <option value="In Progress">In Progress</option>
+      <option value="Completed">Completed</option>
+      <option value="Cancelled">Cancelled</option>
+    </select>
+
+    <button nz-button (click)="resetFilter()">
+      🔄 Reset
+    </button>
+
+    <button nz-button nzType="primary"
+      (click)="newTask()"
+      style="margin-left: auto">
+      + New Task
+    </button>
+  </div>
+
+  <!-- Table -->
+  <nz-table
+    #basicTable
+    [nzData]="filteredTasks"
+    [nzLoading]="isLoading"
+    nzBordered
+    class="task-table"
+    [nzPageSize]="5">
+  <thead>
+  <tr>
+    <th style="background: linear-gradient(135deg, #0050b3, #1890ff);
+               color:white; text-align:center;">S.No</th>
+    <th style="background: linear-gradient(135deg, #0050b3, #1890ff);
+               color:white;">Title</th>
+    <th style="background: linear-gradient(135deg, #0050b3, #1890ff);
+               color:white;">Description</th>
+    <th style="background: linear-gradient(135deg, #0050b3, #1890ff);
+               color:white;">Start Date</th>
+    <th style="background: linear-gradient(135deg, #0050b3, #1890ff);
+               color:white;">End Date</th>
+    <th style="background: linear-gradient(135deg, #0050b3, #1890ff);
+               color:white;">Status</th>
+    <th style="background: linear-gradient(135deg, #0050b3, #1890ff);
+               color:white; text-align:center;">Action</th>
+  </tr>
+</thead>
+<tbody>
+  <tr *ngFor="let task of basicTable.data; let i = index"
+    [style.background]="i % 2 === 0 ? '#e6f7ff' : '#bae7ff'">
+    <td style="text-align:center; font-weight:600;
+               color:#0050b3;">{{ i + 1 }}</td>
+    <td><strong style="color:#003a8c;">{{ task.title }}</strong></td>
+    <td style="color:#595959">{{ task.description }}</td>
+    <td style="color:#096dd9">{{ task.startDate | date:'dd/MM/yyyy' }}</td>
+    <td style="color:#096dd9">{{ task.endDate | date:'dd/MM/yyyy' }}</td>
+    <td>
+      <nz-tag [nzColor]="
+        task.status === 'Completed'   ? 'green'  :
+        task.status === 'Pending'     ? 'orange' :
+        task.status === 'In Progress' ? 'blue'   : 'red'">
+        {{ task.status }}
+      </nz-tag>
+    </td>
+    <td>
+      <div class="action-buttons">
+        <button nz-button nzType="default"
+          nzSize="small" (click)="view(task._id)">
+          👁 View
+        </button>
+        <button nz-button nzType="primary"
+          nzSize="small" (click)="edit(task._id)">
+          ✏️ Edit
+        </button>
+        <button nz-button nzDanger nzSize="small"
+          nz-popconfirm
+          nzPopconfirmTitle="Sure you want to delete?"
+          nzPopconfirmPlacement="top"
+          (nzOnConfirm)="delete(task._id)">
+          🗑 Delete
+        </button>
+      </div>
+    </td>
+  </tr>
+</tbody>
+  </nz-table>
+</nz-card>
